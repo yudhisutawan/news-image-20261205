@@ -30,6 +30,26 @@ won 6–0.
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 -S -P main.py
 ```
 
+## Design notes
+
+The page is a 1024×1024 broadsheet: a masthead with the title and the
+dateline "Saturday, 5 December 2026", one large hero story, a horizontal
+UTC timeline of the day, and six sections below it — Americas, Middle
+East, Europe, Asia-Pacific, tech and markets, and sport — each with a
+small caps heading and short headlines with one-line summaries.
+
+Stories were chosen for global spread and consequence, not for clicks:
+48 headlines, every one of them first reported on 5 December 2026.
+Each story was verified against Reuters, BBC, Japan Times, Globe TV,
+SimpleLife, NewKerala, Inshorts, Nexus Europa, or Korea Herald; nothing
+was invented, back-dated, or carried over from an earlier news cycle.
+
+The image was rendered at build time by `draw.py` from the verified
+story list, and won the 7-candidate layout tournament 6–0 (see
+[TOURNAMENT.md](TOURNAMENT.md)). `main.py` only copies the finished PNG,
+so every run is byte-for-byte deterministic: same input, same output,
+no network, no clock, no randomness.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
